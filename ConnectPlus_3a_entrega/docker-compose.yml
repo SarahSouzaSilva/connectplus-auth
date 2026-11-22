@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      ENVIRONMENT: production
+      SECRET_KEY: ${SECRET_KEY:?Defina SECRET_KEY no arquivo .env}
+      DATABASE_URL: sqlite:////data/connectplus.db
+    volumes:
+      - connectplus_data:/data
+    restart: unless-stopped
+
+volumes:
+  connectplus_data:
